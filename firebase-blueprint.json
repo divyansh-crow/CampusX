@@ -1,0 +1,254 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public student profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string", "maxLength": 100 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "college": { "type": "string", "maxLength": 150 },
+        "department": { "type": "string", "maxLength": 100 },
+        "branch": { "type": "string", "maxLength": 100 },
+        "yearOfStudy": { "type": "string", "maxLength": 20 },
+        "bio": { "type": "string", "maxLength": 500 },
+        "interests": { "type": "array" },
+        "skills": { "type": "array" },
+        "clubs": { "type": "array" },
+        "hobbies": { "type": "array" },
+        "avatarUrl": { "type": "string", "maxLength": 1000 },
+        "isOnline": { "type": "boolean" },
+        "isSuspended": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "name", "college"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private student records including email, phone and USN",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "usn": { "type": "string", "maxLength": 50 },
+        "isEmailVerified": { "type": "boolean" },
+        "showUsnPublicly": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["email", "usn"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "System administrator credentials and privileges",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "assignedAt": { "type": "string" }
+      },
+      "required": ["uid", "role"]
+    },
+    "Channel": {
+      "title": "Channel",
+      "description": "Topic or branch campus discussion channel",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "maxLength": 50 },
+        "description": { "type": "string", "maxLength": 200 },
+        "topic": { "type": "string", "maxLength": 50 },
+        "type": { "type": "string", "maxLength": 20 },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Chat message inside a channel",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "channelId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderAvatar": { "type": "string" },
+        "content": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "channelId", "senderId", "content"]
+    },
+    "MarketplaceListing": {
+      "title": "MarketplaceListing",
+      "description": "Item for sale, free giveaway or exchange in campus marketplace",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "isFreeOrExchange": { "type": "boolean" },
+        "condition": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "sellerId", "category", "status"]
+    },
+    "AcademicNote": {
+      "title": "AcademicNote",
+      "description": "Curated syllabus notes, study guides and study materials",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string", "maxLength": 150 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "subject": { "type": "string" },
+        "semester": { "type": "string" },
+        "branch": { "type": "string" },
+        "uploaderId": { "type": "string" },
+        "uploaderName": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "subject", "uploaderId"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Student collaboration initiative or hackathon project",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "skillsRequired": { "type": "array" },
+        "teammatesNeeded": { "type": "number" },
+        "status": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "ownerId", "status"]
+    },
+    "CampusEvent": {
+      "title": "CampusEvent",
+      "description": "College hackathon, workshop, club or cultural meetup",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string", "maxLength": 150 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "category": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "venue": { "type": "string" },
+        "organizerId": { "type": "string" },
+        "organizerName": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "date", "venue", "organizerId"]
+    },
+    "CampusPoll": {
+      "title": "CampusPoll",
+      "description": "Student voice and feedback poll",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string", "maxLength": 200 },
+        "options": { "type": "array" },
+        "createdBy": { "type": "string" },
+        "isClosed": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "createdBy"]
+    },
+    "GameRoom": {
+      "title": "GameRoom",
+      "description": "Multiplayer live mini-game room for students",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "gameType": { "type": "string" },
+        "hostId": { "type": "string" },
+        "hostName": { "type": "string" },
+        "status": { "type": "string" },
+        "turn": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "gameType", "hostId", "status"]
+    },
+    "OfficialAnnouncement": {
+      "title": "OfficialAnnouncement",
+      "description": "Official institution bulletins and broadcast alerts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "maxLength": 5000 },
+        "category": { "type": "string" },
+        "priority": { "type": "string" },
+        "status": { "type": "string" },
+        "publishedAt": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "message", "status", "authorUid"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Public student profile information"
+    },
+    "/users/{userId}/private/info": {
+      "schema": "UserPrivateInfo",
+      "description": "Private student records including email, phone, and USN"
+    },
+    "/admins/{adminId}": {
+      "schema": "AdminRecord",
+      "description": "Verified administrators"
+    },
+    "/channels/{channelId}": {
+      "schema": "Channel",
+      "description": "Public and topic discussion channels"
+    },
+    "/channels/{channelId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Chat messages in discussion channels"
+    },
+    "/listings/{listingId}": {
+      "schema": "MarketplaceListing",
+      "description": "Campus marketplace goods and item exchanges"
+    },
+    "/notes/{noteId}": {
+      "schema": "AcademicNote",
+      "description": "Course notes, study guides, and past materials"
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Collaborative project posts and hackathon teammate recruitment"
+    },
+    "/events/{eventId}": {
+      "schema": "CampusEvent",
+      "description": "College events, hackathons, and student meetups"
+    },
+    "/polls/{pollId}": {
+      "schema": "CampusPoll",
+      "description": "Campus community polls"
+    },
+    "/announcements/{announcementId}": {
+      "schema": "OfficialAnnouncement",
+      "description": "Official campus administration broadcasts"
+    },
+    "/gameRooms/{roomId}": {
+      "schema": "GameRoom",
+      "description": "Multiplayer game sessions"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "CampusX",
+  "description": "The ultimate college community platform combining student marketplace, Discord-like campus chat, academic notes library, project teammate finder, events, polls, social lounge, lost & found, campus map, and multiplayer mini-games.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
